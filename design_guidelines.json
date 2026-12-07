@@ -1,0 +1,324 @@
+{
+  "project_name": "MOMENTIA",
+  "tagline": "Invitaciones digitales de alta costura para eventos memorables",
+  "locale": "es-MX",
+  "currency": "MXN",
+  "publication_price_mxn": 69,
+  "art_direction": {
+    "concept": "Editorial Haute-Papeterie meets Kinetic Micro-Interactive Canvas",
+    "emotional_tone": "Cinematic, celebratory, tactile, and prestigious. Merges high-end print stationery craftsmanship with fluid contemporary web motion.",
+    "visual_archetype": "ARCHETYPE 5: LUXURY with ARCHETYPE 4: SWISS RIGOR for data and controls",
+    "theme_mode": "dual_mode_preference_dark_editorial"
+  },
+  "typography": {
+    "google_fonts_url": "https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Cinzel:wght@400..800&family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Great+Vibes&family=Marcellus&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Space+Grotesk:wght@300..700&family=Syne:wght@400..800&display=swap",
+    "rules": {
+      "h1_hero": "text-4xl sm:text-5xl lg:text-6xl font-serif tracking-tight leading-tight",
+      "h2_section": "text-2xl sm:text-3xl lg:text-4xl font-serif tracking-tight",
+      "h3_card": "text-xl sm:text-2xl font-serif",
+      "h4_widget": "text-lg sm:text-xl font-medium",
+      "eyebrow": "text-xs font-mono uppercase tracking-[0.25em] text-amber-500/90 dark:text-amber-400/90",
+      "body": "text-base leading-relaxed text-zinc-600 dark:text-zinc-300",
+      "body_sm": "text-sm leading-normal text-zinc-500 dark:text-zinc-400"
+    }
+  },
+  "color_palette": {
+    "base": {
+      "dark_bg": "#0B0C10",
+      "dark_surface": "#12141A",
+      "dark_surface_raised": "#191C24",
+      "dark_border": "rgba(255, 255, 255, 0.08)",
+      "dark_border_gold": "rgba(212, 175, 55, 0.25)",
+      "light_bg": "#FAF8F5",
+      "light_surface": "#FFFFFF",
+      "light_surface_raised": "#F3EFEA",
+      "light_border": "rgba(0, 0, 0, 0.08)"
+    },
+    "accents": {
+      "champagne_gold": "#D4AF37",
+      "antique_gold": "#C5A059",
+      "rose_quartz": "#E8B4B8",
+      "midnight_emerald": "#0F2B26",
+      "deep_sapphire": "#0E1B2A",
+      "crimson_velvet": "#671D28",
+      "warm_amber": "#F59E0B"
+    }
+  },
+  "catalog_matrix": {
+    "total_generated": 450,
+    "formula": "9 categories × 10 visual themes × 5 compositions = 450 invitations",
+    "categories": [
+      { "id": "weddings", "label": "Bodas", "icon": "HeartHandshake", "badge": "Alta Costura" },
+      { "id": "quinceaneras", "label": "XV Años / Quinceañeras", "icon": "Crown", "badge": "Gran Gala" },
+      { "id": "birthdays", "label": "Cumpleaños VIP", "icon": "Sparkles", "badge": "Exclusivo" },
+      { "id": "baptisms", "label": "Bautizos", "icon": "Baby", "badge": "Celestial" },
+      { "id": "graduations", "label": "Graduaciones", "icon": "GraduationCap", "badge": "Académico" },
+      { "id": "corporate", "label": "Corporativos & Galas", "icon": "Briefcase", "badge": "Black Tie" },
+      { "id": "kids_parties", "label": "Fiestas Infantiles", "icon": "PartyPopper", "badge": "Mágico" },
+      { "id": "religious", "label": "Comuniones & Religiosos", "icon": "SunMedium", "badge": "Solemne" },
+      { "id": "anniversaries", "label": "Aniversarios", "icon": "Wine", "badge": "Romance" }
+    ],
+    "visual_themes": [
+      {
+        "id": "oro_imperial",
+        "name": "Oro Imperial & Noir",
+        "font_heading": "'Playfair Display', serif",
+        "font_body": "'DM Sans', sans-serif",
+        "bg_gradient": "linear-gradient(135deg, #0A0A0C 0%, #171512 50%, #2A2111 100%)",
+        "card_bg": "#141310",
+        "accent": "#E6CA65",
+        "text_primary": "#FAF4E8",
+        "border": "1px solid rgba(230, 202, 101, 0.3)",
+        "vibe": "Opulencia, distinción, atemporalidad"
+      },
+      {
+        "id": "rosa_cantera",
+        "name": "Rosa Cantera & Seda",
+        "font_heading": "'Cormorant Garamond', serif",
+        "font_body": "'DM Sans', sans-serif",
+        "bg_gradient": "linear-gradient(135deg, #1A1316 0%, #2A1A20 50%, #150F12 100%)",
+        "card_bg": "#20151A",
+        "accent": "#F2B8C6",
+        "text_primary": "#FFF0F4",
+        "border": "1px solid rgba(242, 184, 198, 0.3)",
+        "vibe": "Delicadeza botánica, romance, suspiro poético"
+      },
+      {
+        "id": "esmeralda_real",
+        "name": "Esmeralda & Champagne",
+        "font_heading": "'Cinzel', serif",
+        "font_body": "'Montserrat', sans-serif",
+        "bg_gradient": "linear-gradient(135deg, #071714 0%, #0D2621 50%, #05100E 100%)",
+        "card_bg": "#0D1E1B",
+        "accent": "#34D399",
+        "text_primary": "#ECFDF5",
+        "border": "1px solid rgba(52, 211, 153, 0.3)",
+        "vibe": "Aristocracia botánica, frescura señorial"
+      },
+      {
+        "id": "zafiro_nocturno",
+        "name": "Zafiro Nocturno & Plata",
+        "font_heading": "'Bodoni Moda', serif",
+        "font_body": "'Space Grotesk', sans-serif",
+        "bg_gradient": "linear-gradient(135deg, #09101F 0%, #101D38 50%, #060913 100%)",
+        "card_bg": "#0E182D",
+        "accent": "#60A5FA",
+        "text_primary": "#EFF6FF",
+        "border": "1px solid rgba(96, 165, 250, 0.3)",
+        "vibe": "Noche de gala bajo constelaciones"
+      },
+      {
+        "id": "terracota_tulum",
+        "name": "Terracota & Cantera Caliza",
+        "font_heading": "'Marcellus', serif",
+        "font_body": "'DM Sans', sans-serif",
+        "bg_gradient": "linear-gradient(135deg, #1C120E 0%, #2D1A13 50%, #120A07 100%)",
+        "card_bg": "#241610",
+        "accent": "#FB923C",
+        "text_primary": "#FFF7ED",
+        "border": "1px solid rgba(251, 146, 60, 0.3)",
+        "vibe": "Orgánico terrenal, calidez artesanal mexicana"
+      },
+      {
+        "id": "borgoña_velvet",
+        "name": "Borgoña Velvet & Latón",
+        "font_heading": "'Bodoni Moda', serif",
+        "font_body": "'Montserrat', sans-serif",
+        "bg_gradient": "linear-gradient(135deg, #1F0A10 0%, #350F1B 50%, #120408 100%)",
+        "card_bg": "#2B0D16",
+        "accent": "#F472B6",
+        "text_primary": "#FDF2F8",
+        "border": "1px solid rgba(244, 114, 182, 0.3)",
+        "vibe": "Vino tinto de reserva, pasión dramática"
+      },
+      {
+        "id": "minimalista_swiss",
+        "name": "Perla Minimalista & Grafito",
+        "font_heading": "'Syne', sans-serif",
+        "font_body": "'Space Grotesk', sans-serif",
+        "bg_gradient": "linear-gradient(135deg, #18181B 0%, #27272A 50%, #09090B 100%)",
+        "card_bg": "#202024",
+        "accent": "#E4E4E7",
+        "text_primary": "#FFFFFF",
+        "border": "1px solid rgba(255, 255, 255, 0.2)",
+        "vibe": "Arquitectura moderna, tipografía pura"
+      },
+      {
+        "id": "aurora_lavanda",
+        "name": "Lavanda Mística & Platino",
+        "font_heading": "'Cormorant Garamond', serif",
+        "font_body": "'DM Sans', sans-serif",
+        "bg_gradient": "linear-gradient(135deg, #140E1E 0%, #211632 50%, #0E0A15 100%)",
+        "card_bg": "#1C132B",
+        "accent": "#C084FC",
+        "text_primary": "#FAF5FF",
+        "border": "1px solid rgba(192, 132, 252, 0.3)",
+        "vibe": "Ensueño etéreo, destellos de crepúsculo"
+      },
+      {
+        "id": "champagne_vintage",
+        "name": "Cava Vintage & Lino",
+        "font_heading": "'Great Vibes', cursive",
+        "font_body": "'Playfair Display', serif",
+        "bg_gradient": "linear-gradient(135deg, #181510 0%, #252016 50%, #100E0A 100%)",
+        "card_bg": "#1E1A12",
+        "accent": "#FDE047",
+        "text_primary": "#FEFCE8",
+        "border": "1px solid rgba(253, 224, 71, 0.3)",
+        "vibe": "Caligrafía clásica, cera sellada y papel algodón"
+      },
+      {
+        "id": "sol_acapulco",
+        "name": "Sol Dorado & Aguamarina",
+        "font_heading": "'Marcellus', serif",
+        "font_body": "'DM Sans', sans-serif",
+        "bg_gradient": "linear-gradient(135deg, #09171C 0%, #102630 50%, #071014 100%)",
+        "card_bg": "#0D2028",
+        "accent": "#2DD4BF",
+        "text_primary": "#F0FDFA",
+        "border": "1px solid rgba(45, 212, 191, 0.3)",
+        "vibe": "Celebración frente al mar, brisa cálida de verano"
+      }
+    ],
+    "compositions": [
+      {
+        "id": "editorial_monolith",
+        "name": "Monolito Editorial",
+        "description": "Gran bloque central vertical con tipografía monumental, marco exterior con bordes dobles dorados y monograma heráldico en cabecera.",
+        "layout_style": "single-column-centered-tall",
+        "best_for": "Bodas y Galas de etiqueta rigurosa"
+      },
+      {
+        "id": "asymmetric_split",
+        "name": "Díptico Asimétrico",
+        "description": "Composición 60/40 inspirada en revistas europeas: lado visual con fotografía/textura enmarcada y lado tipográfico con los detalles del evento.",
+        "layout_style": "split-offset-grid",
+        "best_for": "XV Años vanguardistas y aniversarios"
+      },
+      {
+        "id": "bento_stationery",
+        "name": "Bento Papeterie",
+        "description": "Disposición tetris modular: celda de fecha con cuenta regresiva, celda de ubicación con mini-mapa, celda de dress-code y celda de confirmación.",
+        "layout_style": "bento-quadrant",
+        "best_for": "Eventos dinámicos y aniversarios"
+      },
+      {
+        "id": "arch_gateway",
+        "name": "Portal de Arco & Medallón",
+        "description": "Silueta arquitectónica de arco triunfal con orla decorativa, fechador grabado en el ápice y tarjeta de RSVP flotante.",
+        "layout_style": "arch-framed-portal",
+        "best_for": "Bautizos, Comuniones y Bodas de jardín"
+      },
+      {
+        "id": "envelope_wax_seal",
+        "name": "Sobre con Sello de Lacre",
+        "description": "Sensación háptica de abrir un sobre de alta gama con monograma en 3D/lacre interactivo que desliza la tarjeta interior al interactuar.",
+        "layout_style": "envelope-pocket-reveal",
+        "best_for": "Cumpleaños VIP y celebraciones íntimas"
+      }
+    ]
+  },
+  "interactive_viewer": {
+    "preloaders": [
+      { "id": "wax_seal", "name": "Sello de Lacre Fundido", "description": "Medallón dorado con iniciales que se estampa y se desvanece con partículas doradas" },
+      { "id": "golden_monogram", "name": "Monograma Caligráfico", "description": "Trazos SVG dorados que dibujan las iniciales con brillo gradual" },
+      { "id": "silk_ribbon", "name": "Lazo de Seda & Apertura", "description": "Cinta virtual que se desata horizontalmente revelando la tarjeta" },
+      { "id": "aurora_reveal", "name": "Velo de Luz Aurora", "description": "Gradiente translúcido con blur de 30px que se dispersa hacia los bordes" },
+      { "id": "countdown_pulse", "name": "Pulsar Cronológico", "description": "Anillo de tiempo con las horas y segundos convergiendo al evento" }
+    ],
+    "background_effects": [
+      { "id": "aurora", "name": "Aurora Boreal Líquida", "type": "canvas_mesh_glow" },
+      { "id": "particles", "name": "Polvo Estelar Dorado", "type": "canvas_floating_dust" },
+      { "id": "confetti", "name": "Confeti de Hojuela de Oro", "type": "canvas_falling_foils" },
+      { "id": "fireflies", "name": "Luciérnagas Nocturnas", "type": "canvas_glowing_orbs" },
+      { "id": "petals", "name": "Pétalos de Rosa al Viento", "type": "canvas_drifting_petals" },
+      { "id": "rain", "name": "Lluvia de Estrellas Fugaces", "type": "canvas_streak_lines" },
+      { "id": "bokeh", "name": "Bokeh de Candelabros", "type": "canvas_soft_circles" },
+      { "id": "shimmer", "name": "Champaña Efervescente", "type": "canvas_shimmer_waves" },
+      { "id": "ribbons", "name": "Cintas Cinemáticas Fluidas", "type": "canvas_bezier_ribbons" },
+      { "id": "spotlight", "name": "Spotlight Teatral Interactivo", "type": "canvas_cursor_glow" }
+    ],
+    "core_features": [
+      "Cuenta regresiva en tiempo real (días, horas, minutos, segundos)",
+      "Descarga de archivo .ics para iCal / Outlook",
+      "Enlace directo a Google Calendar con parámetros formateados",
+      "Botones de navegación directa: Google Maps y Waze",
+      "Confirmación RSVP vía WhatsApp con mensaje preconfigurado editable",
+      "Interruptor de vista responsiva (Mockup iPhone 16 Pro vs Pantalla Completa)",
+      "Panel de simulación interactivo para editar al vuelo: nombres, fecha, salón, dress-code, ciudad, mensaje RSVP"
+    ]
+  },
+  "design_studio": {
+    "sections": [
+      { "id": "template_pick", "title": "Plantilla Base", "description": "Seleccionar de cualquiera de las 450 combinaciones" },
+      { "id": "palette_editor", "title": "Paleta & Acabados", "description": "Ajuste de color de fondo, acento dorado/cobre/plata, y opacidad de textura" },
+      { "id": "typography_editor", "title": "Tipografía Curada", "description": "Emparejamiento de encabezados caligráficos o monumentales con textos limpios" },
+      { "id": "composition_layout", "title": "Estructura & Disposición", "description": "Cambiar entre los 5 modos arquitectónicos" },
+      { "id": "effects_preloader", "title": "Efecto React Bits & Preloader", "description": "Selección de 10 fondos dinámicos y 5 estilos de apertura" },
+      { "id": "motifs_ornaments", "title": "Motivos Decorativos", "description": "Orlas botánicas, marcos geométricos Art Déco, sellos de lacre y divisores" }
+    ],
+    "live_sync": "Cambios reflejados al instante en el mockup lateral con modo pantalla dividida en escritorio"
+  },
+  "publication_checkout": {
+    "price_tag": "$69 MXN pago único por invitación publicada",
+    "features_included": [
+      "Enlace web público único e indeleble (ej. /invitacion/:slug)",
+      "Código QR vectorial descargable para imprimir en sobres físicos",
+      "Confirmaciones ilimitadas vía WhatsApp",
+      "Efecto visual activo y preloader animado incluidos",
+      "Hospedaje de alta velocidad sin anuncios ni marcas invasivas"
+    ],
+    "simulated_checkout": "Modal editorial con tarjeta bancaria simulada (autocompletable con 1 clic), resumen de orden y generación instantánea del slug y URL pública compartible."
+  },
+  "image_urls": {
+    "wedding_editorial_hero": {
+      "url": "https://images.unsplash.com/photo-1741893043659-ca8b82a8b637?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjV8MHwxfHNlYXJjaHw0fHx3ZWRkaW5nJTIwY2VsZWJyYXRpb24lMjBsdXh1cnklMjBpbnZpdGF0aW9ufGVufDB8fHx8MTc5NjY0MDkyMnww&ixlib=rb-4.1.0&q=85",
+      "description": "Papelería de boda sobre lino fino con sellos y tipografía elegante",
+      "usage": "Hero principal y showcase de invitaciones de boda"
+    },
+    "wedding_flatlay_stationery": {
+      "url": "https://images.unsplash.com/photo-1632610992723-82d7c212f6d7?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjV8MHwxfHNlYXJjaHwyfHx3ZWRkaW5nJTIwY2VsZWJyYXRpb24lMjBsdXh1cnklMjBpbnZpdGF0aW9ufGVufDB8fHx8MTc5NjY0MDkyMnww&ixlib=rb-4.1.0&q=85",
+      "description": "Sobre de alta costura con sellos de colección y tipografía centrada",
+      "usage": "Bento grid detalle de diseño y catálogo de sobres"
+    },
+    "quinceanera_ballgown_blue": {
+      "url": "https://images.unsplash.com/photo-1763959951338-f9363788d9fa?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzV8MHwxfHNlYXJjaHwxfHxxdWluY2VhbmVyYSUyMGVsZWdhbnQlMjBjZWxlYnJhdGlvbiUyMGRyZXNzfGVufDB8fHx8MTc5NjY0MDkyMnww&ixlib=rb-4.1.0&q=85",
+      "description": "Joven quinceañera con vestido de gala celeste bordado y tiara",
+      "usage": "Categoría XV Años y mockup de gala juvenil"
+    },
+    "quinceanera_friends_celebration": {
+      "url": "https://images.pexels.com/photos/32274294/pexels-photo-32274294.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "description": "Celebración de quinceañera al aire libre con amigas en vestidos radiantes",
+      "usage": "Sección de experiencias reales y galería de eventos juveniles"
+    },
+    "corporate_gala_lighting": {
+      "url": "https://images.unsplash.com/photo-1700514077430-3659e38eb5e7?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzZ8MHwxfHNlYXJjaHwyfHxjb3Jwb3JhdGUlMjBnYWxhJTIwZGlubmVyJTIwZXZlbnR8ZW58MHx8fHwxNzk2NjQwOTIyfDA&ixlib=rb-4.1.0&q=85",
+      "description": "Gran salón de gala corporativa iluminado con haces de luz violeta y mesas de etiqueta",
+      "usage": "Categoría corporativa y fondo de eventos Black Tie"
+    },
+    "corporate_banquet_setup": {
+      "url": "https://images.unsplash.com/photo-1653821355736-0c2598d0a63e?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzZ8MHwxfHNlYXJjaHwxfHxjb3Jwb3JhdGUlMjBnYWxhJTIwZGlubmVyJTIwZXZlbnR8ZW58MHx8fHwxNzk2NjQwOTIyfDA&ixlib=rb-4.1.0&q=85",
+      "description": "Mesa de banquete vestida con velas y flores para recepción de alto perfil",
+      "usage": "Detalle de aniversarios y cenas de gala"
+    }
+  },
+  "instructions_to_main_agent": [
+    "Usar React JS (archivos .js / .jsx), Tailwind CSS y Lucide React.",
+    "Implementar un Brand Identity impecable: MOMENTIA, con logotipo SVG monograma exclusivo (dos 'M' entrelazadas con corona geométrica en oro y diamante), favicons e identidad gráfica consistente.",
+    "Crear la Landing Page de nivel Awwwards con hero cinemático, texto en máscaras, marquee editorial lenta ('ALTA COSTURA DIGITAL • EFECTOS REACT BITS • CONFIRMACIÓN WHATSAPP • PRECIO JUSTO $69 MXN •'), bento de características y métricas de prestigio.",
+    "Crear el Catálogo Editorial completo con las 9 categorías, 10 temas y 5 composiciones (cálculo real de 450 variaciones filtrables, con paginación, búsqueda en vivo y vista previa instantánea).",
+    "Construir el Visualizador Interactivo con los 5 estilos de preloader animados seleccionables, los 10 efectos canvas dinámicos tipo React Bits, el contador regresivo activo, el generador .ics y Google Calendar, integración con Waze y Google Maps, y botón de WhatsApp RSVP con mensaje formateado.",
+    "Añadir el Test Panel flotante/colapsable dentro del visualizador para editar al instante nombres, salón, fecha y frase de bienvenida.",
+    "Implementar el Design Studio con panel de controles izquierdo y lienzo de previsualización en vivo (conmutable entre vista móvil y escritorio).",
+    "Implementar el flujo de autenticación (Login/Registro con JWT simulado en localStorage o API backend), guardado de diseños y panel de 'Mi Cuenta' con lista de invitaciones guardadas y publicadas.",
+    "Implementar el flujo de publicación a $69 MXN con modal de pago simulado (tarjeta de crédito ficticia lista para probar) y generación de enlace público accesible (/invitacion/:slug).",
+    "Garantizar que todos los botones, inputs y elementos clave tengan data-testid kebab-case."
+  ],
+  "UNIVERSAL GUIDELINES FOR MAIN AGENT": {
+    "rule_1": "Nunca usar fondos transparentes en cabeceras o dropdowns; usar bg-black/85 o bg-zinc-950/90 con backdrop-blur-xl y borde sutil.",
+    "rule_2": "Prohibido el uso de transiciones globales como 'transition: all'. Aplicar transiciones específicas a propiedades como opacity, transform, background-color.",
+    "rule_3": "Nunca añadir text-align: center a nivel de body o contenedor App. Respetar jerarquía asimétrica de lectura.",
+    "rule_4": "Incluir data-testid en todo botón, enlace interactivo, input y disparador modal para pruebas automatizadas.",
+    "rule_5": "Mantener tipografía con Google Fonts ya importada y tamaños respetando la escala editorial (H1 máximo text-6xl)."
+  }
+}
