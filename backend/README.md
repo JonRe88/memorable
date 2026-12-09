@@ -14,6 +14,14 @@ La API usa estas tablas y no las crea automáticamente. La autenticación de Mom
 
 Copia `backend/.env.example` a `backend/.env` y configura `DATABASE_URL`, `JWT_SECRET` (mínimo 32 caracteres), credenciales de Cloudflare R2 y Mercado Pago. En producción, guarda estas variables como secretos del hosting de la API.
 
+## Desplegar en Render
+
+El archivo `render.yaml` configura la API como un servicio web gratuito. En Render, crea un **Blueprint** desde el repositorio `JonRe88/memorable`; Render leerá el archivo y solicitará las variables marcadas como privadas. `JWT_SECRET` se genera automáticamente.
+
+En el primer despliegue, usa la URL HTTPS del frontend en `PUBLIC_APP_URL` y `CORS_ORIGINS`. Cuando Render asigne la URL a la API, configúrala en `PUBLIC_API_URL` como la URL base, sin `/api`; el webhook de Mercado Pago será `https://TU_API/api/mp/webhook`. El frontend también requiere `REACT_APP_BACKEND_URL` en Vercel con esa URL base de la API.
+
+No uses claves previamente expuestas: genera claves nuevas para Supabase y R2, y guarda las credenciales de prueba de Mercado Pago directamente en Render. No las compartas por chat.
+
 ## Desarrollo local
 
 ```sh
