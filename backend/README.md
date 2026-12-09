@@ -1,0 +1,37 @@
+# Backend de Momentia
+
+El backend usa FastAPI, PostgreSQL administrado en Supabase y Cloudflare R2 para fotos y audio.
+
+## Preparar Supabase PostgreSQL
+
+1. Crea un proyecto en Supabase.
+2. En el botón **Connect** del proyecto, copia **Session pooler** (puerto 5432) y configura el valor en `DATABASE_URL`. Usa el formato `postgresql+asyncpg://.../postgres?ssl=require`; conserva el host y usuario que Supabase proporciona y sustituye `[YOUR-PASSWORD]` por la contraseña de la base de datos. No compartas la cadena porque contiene esa contraseña.
+3. En el SQL Editor ejecuta `backend/schema.sql`.
+
+La API usa estas tablas y no las crea automáticamente. La autenticación de Momentia es propia y la conexión PostgreSQL solo se usa desde FastAPI. No publiques la contraseña de la base de datos en el frontend.
+
+## Variables de entorno
+
+Copia `backend/.env.example` a `backend/.env` y configura `DATABASE_URL`, `JWT_SECRET` (mínimo 32 caracteres), credenciales de Cloudflare R2 y Mercado Pago. En producción, guarda estas variables como secretos del hosting de la API.
+
+## Desarrollo local
+
+```sh
+python3 -m venv .venv
+.venv/bin/pip install -r backend/requirements.txt
+.venv/bin/uvicorn server:app --reload --app-dir backend
+```
+
+En otra terminal, inicia el frontend desde `frontend/` con `npm start` y configura `REACT_APP_BACKEND_URL` con la URL de FastAPI.
+
+## Cloudflare R2
+
+Configura `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` y `R2_BUCKET_NAME`. El token R2 debe tener permiso Object Read & Write para el bucket. Las subidas y lecturas pasan por `/api/uploads` y `/api/files/{id}`; los audios conservan soporte HTTP Range.
+
+## Mercado Pago
+
+El checkout usa Checkout Pro; no captura números de tarjeta en Momentia. Configura `MP_ACCESS_TOKEN`, `PUBLIC_APP_URL`, `PUBLIC_API_URL` y `CORS_ORIGINS`. `PUBLIC_APP_URL` y `PUBLIC_API_URL` deben usar HTTPS; el webhook es `PUBLIC_API_URL/api/mp/webhook`. El backend consulta directamente el pago y solo publica al validar estado aprobado, importe y moneda.
+
+## Datos existentes
+
+La carpeta del proyecto no contiene credenciales ni un volcado de la base de datos anterior, por lo que los datos remotos no se migran automáticamente. Exporta e importa cualquier respaldo disponible antes de cambiar la configuración de producción.

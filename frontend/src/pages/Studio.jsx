@@ -1,6 +1,14 @@
 import { useEffect, useState } from "react";
-import { useLocation, useNavigate, useParams } from "react-router-dom";
+import { useParams, useNavigate } from "react-router-dom";
+import { useLocation } from "react-router-dom";
+import { useAuth } from "@/context/AuthContext";
 import { toast } from "sonner";
+import InvitationRenderer from "@/components/InvitationRenderer";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import { Textarea } from "@/components/ui/textarea";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Check, Loader2, RotateCcw, Save, Send } from "lucide-react";
 import { Logo, LogoMark } from "@/components/Logo";
 import { Link } from "react-router-dom";
@@ -8,7 +16,6 @@ import { DeviceFrame, DeviceToggle } from "@/components/invitation/Device";
 import { EventForm, fieldCls } from "@/components/invitation/EventForm";
 import { CATEGORIES, COMPOSITIONS, EFFECTS, FONTS, MOTIFS, PRELOADERS, THEMES, getCategory, getTemplate, templateConfig, templateEvent } from "@/lib/catalog";
 import { api, errMsg } from "@/lib/api";
-import { useAuth } from "@/context/AuthContext";
 
 const TABS = ["Plantilla", "Paleta", "Tipografía", "Composición", "Efectos", "Motivos", "Datos"];
 const DRAFT = "momentia-studio-draft";
@@ -93,17 +100,17 @@ export default function Studio() {
   const { templateId, designId } = useParams();
   const { state } = useLocation();
   const nav = useNavigate();
-  const { user } = useAuth();
+  const { user, isLoaded } = useAuth();
   const [draft] = useState(() => {
-    if (designId) return null;
+    if (designId || state?.event || state?.config) return null;
     const d = JSON.parse(sessionStorage.getItem(DRAFT) || "null");
-    return d && (!templateId || d.tplId === templateId) && !state?.event ? d : null;
+    return d && (!templateId || d.tplId === templateId) ? d : null;
   });
   const [tplId, setTplId] = useState(draft?.tplId || templateId || "bodas-oro-monolito");
   const tpl = getTemplate(tplId);
-  const [cfg, setCfg] = useState(() => draft?.cfg || templateConfig(tpl));
+  const [cfg, setCfg] = useState(() => draft?.cfg || state?.config || templateConfig(tpl));
   const [event, setEvent] = useState(() => draft?.event || state?.event || templateEvent(tpl));
-  const [name, setName] = useState(() => draft?.name || `Mi invitación · ${tpl.categoryLabel}`);
+  const [name, setName] = useState(() => draft?.name || state?.name || `Mi invitación · ${tpl.categoryLabel}`);
   const [id, setId] = useState(designId || null);
   const [status, setStatus] = useState("draft");
   const [tab, setTab] = useState("Plantilla");
@@ -124,6 +131,7 @@ export default function Studio() {
   }, [designId, tplId, cfg, event, name]);
 
   const upload = async (file) => {
+    if (!isLoaded) { toast.message("Cargando tu sesión…"); return null; }
     if (!user) {
       toast("Entra a tu cuenta para subir fotos", { description: "Tu diseño se conserva mientras entras." });
       nav(`/entrar?next=${encodeURIComponent(designId ? `/estudio/d/${designId}` : `/estudio/${tplId}`)}`);
@@ -136,6 +144,7 @@ export default function Studio() {
   };
 
   const save = async () => {
+    if (!isLoaded) { toast.message("Cargando tu sesión…"); return null; }
     if (!user) {
       toast("Crea una cuenta para guardar tu diseño", { description: "Tu avance se conserva mientras entras." });
       nav(`/entrar?next=${encodeURIComponent(`/estudio/${tplId}`)}`);
@@ -173,7 +182,7 @@ export default function Studio() {
             {busy ? <Loader2 size={13} className="animate-spin" /> : <Save size={13} />} <span className="hidden sm:inline">Guardar</span>
           </button>
           <button type="button" onClick={publish} disabled={busy} data-testid="studio-publish-btn" className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-gold text-noir text-xs font-medium hover:bg-champagne transition-colors disabled:opacity-50">
-            <Send size={13} /> {status === "published" ? "Publicada" : <span>Publicar<span className="hidden sm:inline"> · $69</span></span>}
+            <Send size={13} /> {status === "published" ? "Publicada" : <span>Publicar<span className="hidden sm:inline"> · $79</span></span>}
           </button>
         </div>
       </header>

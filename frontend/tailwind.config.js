@@ -20,7 +20,7 @@ module.exports = {
         sm: 'calc(var(--radius) - 4px)'
       },
       colors: {
-        noir: '#111d4bda',
+        noir: '#0B0C10',
         surface: '#141a2c',
         raised: '#3c3f49',
         gold: '#c6aa4f',

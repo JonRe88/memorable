@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { toast } from "sonner";
 import { ExternalLink, Pencil, Plus, Send, Trash2 } from "lucide-react";
-import { Nav } from "@/components/Nav";
+import { Nav } from "@/components/Navbar";
 import { Eyebrow, MaskLines } from "@/components/Motion";
 import { MiniPreview } from "@/components/invitation/MiniPreview";
 import { getTemplate } from "@/lib/catalog";
@@ -23,7 +23,7 @@ const DesignRow = ({ d, onDelete }) => (
       {d.status === "published" ? (
         <a href={`/i/${d.slug}`} target="_blank" rel="noreferrer" data-testid={`design-open-${d.id}`} className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-gold text-noir text-xs font-medium hover:bg-champagne transition-colors"><ExternalLink size={12} /> Ver enlace</a>
       ) : (
-        <Link to={`/publicar/${d.id}`} data-testid={`design-publish-${d.id}`} className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-gold text-noir text-xs font-medium hover:bg-champagne transition-colors"><Send size={12} /> Publicar · $69</Link>
+        <Link to={`/publicar/${d.id}`} data-testid={`design-publish-${d.id}`} className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-gold text-noir text-xs font-medium hover:bg-champagne transition-colors"><Send size={12} /> Publicar · $79</Link>
       )}
       <button type="button" onClick={() => onDelete(d)} data-testid={`design-delete-${d.id}`} className="p-2 rounded-full border border-white/15 text-zinc-400 hover:text-red-300 hover:border-red-300/50 transition-colors" aria-label="Eliminar"><Trash2 size={13} /></button>
     </div>

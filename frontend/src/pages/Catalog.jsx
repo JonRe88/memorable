@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Search, X } from "lucide-react";
-import { Nav } from "@/components/Nav";
+import { Nav } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Eyebrow, MaskLines } from "@/components/Motion";
 import { MiniPreview } from "@/components/invitation/MiniPreview";
@@ -32,7 +32,7 @@ const Card = ({ tpl, i }) => (
   </motion.div>
 );
 
-export default function Catalog() {
+export default function Events() {
   const [params, setParams] = useSearchParams();
   const [q, setQ] = useState("");
   const [theme, setTheme] = useState("");

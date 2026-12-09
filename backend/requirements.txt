@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+SQLAlchemy[asyncio]
+asyncpg
+pydantic[email]
+bcrypt
+PyJWT
+requests
+python-dotenv
+python-multipart
+boto3

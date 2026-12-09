@@ -2,6 +2,17 @@ import axios from "axios";
 
 export const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 export const api = axios.create({ baseURL: API, withCredentials: true });
+export const apiPublic = axios.create({ baseURL: API, withCredentials: true });
+
+export const makeApi = (getToken) => {
+  const client = axios.create({ baseURL: API, withCredentials: true });
+  client.interceptors.request.use(async (cfg) => {
+    const token = await getToken?.();
+    if (token) cfg.headers.Authorization = `Bearer ${token}`;
+    return cfg;
+  });
+  return client;
+};
 
 api.interceptors.request.use((cfg) => {
   const t = localStorage.getItem("mt_access");

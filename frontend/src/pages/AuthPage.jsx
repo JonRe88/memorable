@@ -54,7 +54,7 @@ export default function AuthPage({ mode }) {
             <div className="mt-10 space-y-4">
               {!isLogin && <label className="block"><span className="block text-[11px] tracking-[0.2em] uppercase text-zinc-400 mb-1.5">Nombre</span><input required minLength={2} value={form.name} onChange={set("name")} className={`${fieldCls} py-3`} data-testid="auth-name-input" /></label>}
               <label className="block"><span className="block text-[11px] tracking-[0.2em] uppercase text-zinc-400 mb-1.5">Correo</span><input required type="email" value={form.email} onChange={set("email")} className={`${fieldCls} py-3`} data-testid="auth-email-input" /></label>
-              <label className="block"><span className="block text-[11px] tracking-[0.2em] uppercase text-zinc-400 mb-1.5">Contraseña</span><input required type="password" minLength={6} value={form.password} onChange={set("password")} className={`${fieldCls} py-3`} data-testid="auth-password-input" /></label>
+              <label className="block"><span className="block text-[11px] tracking-[0.2em] uppercase text-zinc-400 mb-1.5">Contraseña</span><input required type="password" minLength={8} value={form.password} onChange={set("password")} className={`${fieldCls} py-3`} data-testid="auth-password-input" /></label>
             </div>
             {error && <p className="mt-4 text-sm text-red-300" data-testid="auth-error">{error}</p>}
             <button type="submit" disabled={busy} data-testid="auth-submit-btn" className="mt-8 w-full flex justify-center items-center gap-2 py-4 rounded-full bg-gold text-noir font-medium hover:bg-champagne transition-colors disabled:opacity-60">

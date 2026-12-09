@@ -260,7 +260,7 @@
     "live_sync": "Cambios reflejados al instante en el mockup lateral con modo pantalla dividida en escritorio"
   },
   "publication_checkout": {
-    "price_tag": "$69 MXN pago único por invitación publicada",
+    "price_tag": "$79 MXN pago único por invitación publicada",
     "features_included": [
       "Enlace web público único e indeleble (ej. /invitacion/:slug)",
       "Código QR vectorial descargable para imprimir en sobres físicos",
@@ -305,13 +305,13 @@
   "instructions_to_main_agent": [
     "Usar React JS (archivos .js / .jsx), Tailwind CSS y Lucide React.",
     "Implementar un Brand Identity impecable: MOMENTIA, con logotipo SVG monograma exclusivo (dos 'M' entrelazadas con corona geométrica en oro y diamante), favicons e identidad gráfica consistente.",
-    "Crear la Landing Page de nivel Awwwards con hero cinemático, texto en máscaras, marquee editorial lenta ('ALTA COSTURA DIGITAL • EFECTOS REACT BITS • CONFIRMACIÓN WHATSAPP • PRECIO JUSTO $69 MXN •'), bento de características y métricas de prestigio.",
+    "Crear la Landing Page de nivel Awwwards con hero cinemático, texto en máscaras, marquee editorial lenta ('ALTA COSTURA DIGITAL • EFECTOS REACT BITS • CONFIRMACIÓN WHATSAPP • PRECIO JUSTO $79 MXN •'), bento de características y métricas de prestigio.",
     "Crear el Catálogo Editorial completo con las 9 categorías, 10 temas y 5 composiciones (cálculo real de 450 variaciones filtrables, con paginación, búsqueda en vivo y vista previa instantánea).",
     "Construir el Visualizador Interactivo con los 5 estilos de preloader animados seleccionables, los 10 efectos canvas dinámicos tipo React Bits, el contador regresivo activo, el generador .ics y Google Calendar, integración con Waze y Google Maps, y botón de WhatsApp RSVP con mensaje formateado.",
     "Añadir el Test Panel flotante/colapsable dentro del visualizador para editar al instante nombres, salón, fecha y frase de bienvenida.",
     "Implementar el Design Studio con panel de controles izquierdo y lienzo de previsualización en vivo (conmutable entre vista móvil y escritorio).",
     "Implementar el flujo de autenticación (Login/Registro con JWT simulado en localStorage o API backend), guardado de diseños y panel de 'Mi Cuenta' con lista de invitaciones guardadas y publicadas.",
-    "Implementar el flujo de publicación a $69 MXN con modal de pago simulado (tarjeta de crédito ficticia lista para probar) y generación de enlace público accesible (/invitacion/:slug).",
+    "Implementar el flujo de publicación a $79 MXN con modal de pago simulado (tarjeta de crédito ficticia lista para probar) y generación de enlace público accesible (/invitacion/:slug).",
     "Garantizar que todos los botones, inputs y elementos clave tengan data-testid kebab-case."
   ],
   "UNIVERSAL GUIDELINES FOR MAIN AGENT": {

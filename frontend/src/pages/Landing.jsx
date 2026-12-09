@@ -2,13 +2,15 @@ import { Suspense, lazy, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion, useMotionValue, useScroll, useSpring, useTransform } from "framer-motion";
 import { ArrowUpRight, CalendarPlus, MapPin, MessageCircle, Navigation, Sparkles } from "lucide-react";
-import { Nav } from "@/components/Nav";
+import { Nav } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import NeonText from "@/components/NeonText";
 import { Eyebrow, Marquee, MaskLines, Reveal } from "@/components/Motion";
 import { Stage, stageVars } from "@/components/invitation/Stage";
 import { Countdown } from "@/components/invitation/Countdown";
 import { MiniPreview } from "@/components/invitation/MiniPreview";
 import { CATALOG, CATEGORIES, EFFECTS, PRELOADERS, getTemplate, templateConfig, templateEvent } from "@/lib/catalog";
+import { EVENT_FOR_CATEGORY } from "@/lib/events";
 
 const Effects = lazy(() => import("@/components/invitation/Effects"));
 const HERO_TPL = getTemplate("bodas-oro-monolito");
@@ -55,11 +57,19 @@ const Hero = () => (
     <div className="relative max-w-[1400px] mx-auto px-5 sm:px-8 grid lg:grid-cols-12 gap-10 items-center">
       <div className="lg:col-span-7">
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1 }}><Eyebrow>Nº 450 — Invitaciones digitales de alta costura</Eyebrow></motion.div>
-        <h1 className="mt-7 font-display text-[2.9rem] leading-[0.98] sm:text-7xl xl:text-[6.4rem] tracking-[-0.02em]" data-testid="hero-title">
-          <MaskLines lines={["Cada invitación", <span key="b">es un <em className="text-gold">momento</em></span>, "que se abre."]} />
-        </h1>
+        <motion.h1
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            style={{ fontFamily: "'Cormorant Garamond', serif" }}
+            className="text-5xl font-light leading-[1.02] tracking-tight md:text-7xl lg:text-8xl"
+          >
+            Diseña invitaciones que
+            <br />
+            <NeonText color="#FACC15">brillen de verdad</NeonText>
+          </motion.h1>
         <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.8, duration: 0.9 }} className="mt-8 max-w-xl text-base sm:text-lg text-zinc-300 leading-relaxed">
-          450 diseños editoriales con aperturas animadas, efectos vivos, cuenta regresiva, mapas y confirmación por WhatsApp. Personalízala en el estudio y publícala por $69 MXN.
+          450 diseños editoriales con aperturas animadas, efectos vivos, cuenta regresiva, mapas y confirmación por WhatsApp. Personalízala en el estudio y publícala por $79 MXN.
         </motion.p>
         <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1, duration: 0.9 }} className="mt-10 flex flex-wrap gap-3">
           <Link to="/catalogo" data-testid="hero-explore-btn" className="group inline-flex items-center gap-2 pl-7 pr-5 py-4 rounded-full bg-gold text-noir font-medium transition-colors duration-300 hover:bg-champagne">
@@ -68,7 +78,7 @@ const Hero = () => (
           <Link to="/estudio" data-testid="hero-studio-btn" className="inline-flex items-center gap-2 px-7 py-4 rounded-full border border-white/20 text-bone transition-colors duration-300 hover:border-gold/70">Abrir el estudio</Link>
         </motion.div>
         <motion.dl initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.3, duration: 1 }} className="mt-14 grid grid-cols-3 max-w-lg border-t border-white/10 pt-6">
-          {[["450", "diseños"], ["10", "efectos vivos"], ["$69", "MXN por evento"]].map(([n, l]) => (
+          {[["450", "diseños"], ["10", "efectos vivos"], ["$79", "MXN por evento"]].map(([n, l]) => (
             <div key={l}><dt className="font-display text-3xl sm:text-4xl text-bone">{n}</dt><dd className="text-xs text-zinc-400 mt-1">{l}</dd></div>
           ))}
         </motion.dl>
@@ -119,7 +129,7 @@ const CategoryIndex = () => {
           <ul className="mt-12 border-t border-white/10">
             {CATEGORIES.map((c, i) => (
               <li key={c.id} onPointerEnter={() => setHover(i)}>
-                <Link to={`/catalogo?cat=${c.id}`} data-testid={`category-row-${c.id}`} className="group flex items-center gap-5 py-5 border-b border-white/10">
+                <Link to={`/eventos/${EVENT_FOR_CATEGORY[c.id]}`} data-testid={`category-row-${c.id}`} className="group flex items-center gap-5 py-5 border-b border-white/10">
                   <span className="font-mono text-xs text-zinc-400 w-8">{String(i + 1).padStart(2, "0")}</span>
                   <span className={`font-display text-3xl sm:text-4xl transition-[color,transform] duration-500 group-hover:translate-x-3 ${hover === i ? "text-gold" : "text-bone"}`}>{c.label}</span>
                   <span className="ml-auto text-xs text-zinc-400 hidden sm:block">{c.event.kicker}</span>
@@ -224,7 +234,7 @@ const Process = () => (
         <Eyebrow>El estudio</Eyebrow>
         <h2 className="mt-5 font-display text-4xl sm:text-5xl tracking-tight">Tres pasos. <em className="text-gold">Ninguna prisa.</em></h2>
         <ol className="mt-12 space-y-10">
-          {[["Elige", "Navega 450 diseños por ocasión, paleta y composición."], ["Personaliza", "Colores, tipografía, efecto, apertura y motivos con vista previa en vivo."], ["Publica", "Paga $69 MXN y comparte tu enlace único por WhatsApp."]].map(([t, d], i) => (
+          {[["Elige", "Navega 450 diseños por ocasión, paleta y composición."], ["Personaliza", "Colores, tipografía, efecto, apertura y motivos con vista previa en vivo."], ["Publica", "Paga $79 MXN y comparte tu enlace único por WhatsApp."]].map(([t, d], i) => (
             <Reveal key={t} delay={i * 0.1}>
               <li className="grid grid-cols-[auto_1fr] gap-6 sm:gap-10 items-baseline border-b border-white/10 pb-8">
                 <span className="font-display text-5xl sm:text-6xl text-outline">0{i + 1}</span>
@@ -246,7 +256,7 @@ const PriceTeaser = () => (
     <div className="relative max-w-[1400px] mx-auto px-5 sm:px-8 py-28 sm:py-40 grid lg:grid-cols-2 gap-10 items-end">
       <div>
         <Eyebrow>Un solo pago</Eyebrow>
-        <p className="mt-6 font-display text-[7rem] sm:text-[11rem] leading-[0.8] tracking-tighter text-bone">$69</p>
+        <p className="mt-6 font-display text-[7rem] sm:text-[11rem] leading-[0.8] tracking-tighter text-bone">$79</p>
         <p className="mt-4 font-mono text-xs tracking-[0.3em] text-gold">MXN · POR INVITACIÓN PUBLICADA</p>
       </div>
       <div className="lg:pb-6">
@@ -265,7 +275,7 @@ export default function Landing() {
     <main data-testid="landing-page">
       <Nav />
       <Hero />
-      <Marquee items={["Alta costura digital", "Efectos vivos", "Confirmación por WhatsApp", "Cuenta regresiva", "Precio justo $69 MXN"]} />
+      <Marquee items={["Alta costura digital", "Efectos vivos", "Confirmación por WhatsApp", "Cuenta regresiva", "Precio justo $79 MXN"]} />
       <Manifesto />
       <CategoryIndex />
       <Bento />

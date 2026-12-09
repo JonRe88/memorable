@@ -6,15 +6,24 @@ const AuthCtx = createContext(null);
 
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
+  const [isLoaded, setIsLoaded] = useState(false);
+
+  const getToken = useCallback(async () => localStorage.getItem("mt_access"), []);
 
   useEffect(() => {
-    api.get("/auth/me").then((r) => setUser(r.data)).catch(() => setUser(false));
+    let active = true;
+    api.get("/auth/me")
+      .then((r) => { if (active) setUser(r.data); })
+      .catch(() => { if (active) setUser(false); })
+      .finally(() => { if (active) setIsLoaded(true); });
+    return () => { active = false; };
   }, []);
 
   const auth = useCallback(async (path, body) => {
     const { data } = await api.post(path, body);
     storeTokens(data);
     setUser(data.user);
+    setIsLoaded(true);
     return data.user;
   }, []);
 
@@ -22,10 +31,11 @@ export const AuthProvider = ({ children }) => {
     await api.post("/auth/logout").catch(() => null);
     clearTokens();
     setUser(false);
+    setIsLoaded(true);
   }, []);
 
   return (
-    <AuthCtx.Provider value={{ user, login: (b) => auth("/auth/login", b), register: (b) => auth("/auth/register", b), logout }}>
+    <AuthCtx.Provider value={{ user, isLoaded, getToken, login: (b) => auth("/auth/login", b), register: (b) => auth("/auth/register", b), logout }}>
       {children}
     </AuthCtx.Provider>
   );
