@@ -5,7 +5,7 @@ import { Footer } from "@/components/Footer";
 import { Eyebrow, MaskLines, Reveal } from "@/components/Motion";
 
 const INCLUDED = [
-  "Enlace público único para compartir (momentia/i/tu-evento)",
+  "Enlace público único para compartir (/i/tu-evento)",
   "Código QR descargable para sobres impresos",
   "Confirmaciones ilimitadas por WhatsApp",
   "Efecto animado y apertura incluidos",

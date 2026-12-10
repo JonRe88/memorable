@@ -1,4 +1,4 @@
-memorable — PRD
+momentia — PRD
 Original problem statement
 "this is an ambitious platform. Let me plan the architecture and build, end-to-end: a catalog of 450 generated invitations (9 categories × 10 themes × 5 compositions), an editorial catalog with search/filters, an interactive invitation viewer with preloader + React Bits-style effects + countdown + calendar + maps + WhatsApp RSVP, and a design studio. Login , register." (+ pricing page with $79 MXN per-published-invitation flow and simulated checkout generating a shareable link; studio edits colors/gradients, palettes, fonts, composition, effect, preloader, motifs with live preview; viewer has mobile/desktop toggle and test panel.)
 

@@ -9,6 +9,6 @@ export const LogoMark = ({ className = "w-8 h-8" }) => (
 export const Logo = () => (
   <span className="flex items-center gap-2.5">
     <LogoMark className="w-7 h-7" />
-    <span className="font-display text-lg tracking-[0.28em] text-bone">memorable</span>
+    <span className="font-display text-lg tracking-[0.28em] text-bone">momentia</span>
   </span>
 );

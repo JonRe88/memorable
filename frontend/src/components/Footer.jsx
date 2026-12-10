@@ -22,9 +22,9 @@ export const Footer = () => (
           <Link to="/cuenta" className="text-zinc-300 hover:text-bone transition-colors">Mis invitaciones</Link>
         </div>
       </div>
-      <p className="mt-20 font-display text-[18vw] leading-[0.8] tracking-tight text-outline select-none" aria-hidden="true">memorable</p>
+      <p className="mt-20 font-display text-[18vw] leading-[0.8] tracking-tight text-outline select-none" aria-hidden="true">momentia</p>
       <div className="mt-8 flex flex-col sm:flex-row justify-between gap-2 text-xs text-zinc-400">
-        <span>© 2026 memorable. Todos los derechos reservados.</span>
+        <span>© 2026 momentia. Todos los derechos reservados.</span>
         <span className="font-mono tracking-[0.2em]">HECHO POR JONY REYES · MX</span>
       </div>
     </div>
