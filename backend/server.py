@@ -610,8 +610,6 @@ async def create_checkout(
     return {
         "published": False,
         "checkout_url": preference.get("init_point"),
-        "test_checkout_url": preference.get("sandbox_init_point"),
-        "test_mode": os.environ.get("MP_ACCESS_TOKEN", "").startswith("TEST-"),
     }
 
 

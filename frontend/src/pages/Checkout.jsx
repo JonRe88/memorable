@@ -86,7 +86,7 @@ export default function Checkout() {
         const r = await api.get(`/designs/${designId}`);
         setDesign(r.data);
       } else {
-        const checkoutUrl = data.test_mode ? data.test_checkout_url : data.checkout_url;
+        const checkoutUrl = data.checkout_url;
         if (!checkoutUrl) throw new Error("Mercado Pago no devolvió el enlace de pago.");
         window.location.assign(checkoutUrl);
       }
