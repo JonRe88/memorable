@@ -1,5 +1,7 @@
 import asyncio
 import json
+import hashlib
+import hmac
 import logging
 import os
 import re
@@ -9,6 +11,7 @@ from datetime import datetime, timedelta, timezone
 from decimal import Decimal
 from pathlib import Path
 from typing import Literal, Optional
+from urllib.parse import urlparse
 
 import bcrypt
 import boto3
@@ -169,6 +172,30 @@ def _mp_headers() -> dict:
     if not token:
         raise HTTPException(503, "Mercado Pago no está configurado")
     return {"Authorization": f"Bearer {token}", "Content-Type": "application/json"}
+
+
+def _is_public_https_url(value: str) -> bool:
+    parsed = urlparse(value)
+    return parsed.scheme == "https" and bool(parsed.netloc) and parsed.username is None and parsed.password is None
+
+
+def _valid_mp_webhook_signature(request: Request, payment_id: str) -> bool:
+    secret = os.environ.get("MP_WEBHOOK_SECRET", "")
+    if not secret:
+        return False
+    signature = request.headers.get("x-signature", "")
+    request_id = request.headers.get("x-request-id", "")
+    parts = {}
+    for part in signature.split(","):
+        key, separator, value = part.strip().partition("=")
+        if separator:
+            parts[key] = value
+    timestamp, supplied = parts.get("ts"), parts.get("v1")
+    if not timestamp or not supplied or not request_id:
+        return False
+    manifest = f"id:{payment_id};request-id:{request_id};ts:{timestamp};"
+    expected = hmac.new(secret.encode(), manifest.encode(), hashlib.sha256).hexdigest()
+    return hmac.compare_digest(expected, supplied)
 
 
 def _r2_client():
@@ -490,9 +517,13 @@ async def create_rsvp(slug: str, data: RSVPRequest, db: AsyncSession = Depends(g
 
 @api_router.get("/mp/config")
 async def payment_config():
-    configured = all(
-        os.environ.get(key)
-        for key in ("MP_ACCESS_TOKEN", "PUBLIC_APP_URL", "PUBLIC_API_URL")
+    app_url = os.environ.get("PUBLIC_APP_URL", "")
+    api_url = os.environ.get("PUBLIC_API_URL", "")
+    configured = (
+        bool(os.environ.get("MP_ACCESS_TOKEN"))
+        and _is_public_https_url(app_url)
+        and _is_public_https_url(api_url)
+        and bool(os.environ.get("CORS_ORIGINS"))
     )
     return {
         "configured": configured,
@@ -513,8 +544,8 @@ async def create_checkout(
     app_url = os.environ.get("PUBLIC_APP_URL", "").rstrip("/")
     api_url = os.environ.get("PUBLIC_API_URL", "").rstrip("/")
     headers = _mp_headers()
-    if not app_url or not api_url:
-        raise HTTPException(503, "Configura PUBLIC_APP_URL y PUBLIC_API_URL")
+    if not _is_public_https_url(app_url) or not _is_public_https_url(api_url):
+        raise HTTPException(503, "Configura PUBLIC_APP_URL y PUBLIC_API_URL con URLs HTTPS públicas")
 
     external_reference = str(uuid.uuid4())
     created_at = datetime.now(timezone.utc).isoformat()
@@ -633,6 +664,8 @@ async def mercado_pago_webhook(request: Request, db: AsyncSession = Depends(get_
     payment_id = (payload.get("data") or {}).get("id") or payload.get("id")
     if not payment_id:
         return {"status": "ignored"}
+    if not _valid_mp_webhook_signature(request, str(payment_id)):
+        raise HTTPException(401, "Firma de notificación inválida")
     try:
         payment_data = await asyncio.to_thread(_fetch_mp_payment, str(payment_id))
         await _publish_payment(db, payment_data)
