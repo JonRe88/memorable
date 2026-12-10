@@ -140,7 +140,7 @@ async def require_user(
     user = result.mappings().first()
     if not user:
         raise HTTPException(401, "La cuenta ya no existe")
-    return dict(user)
+    return {**dict(user), "user_id": user["id"]}
 
 
 def _user_payload(row) -> dict:
